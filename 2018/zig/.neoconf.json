@@ -1,0 +1,15 @@
+{
+    "dap": {
+        "configurations": [
+            {
+                "name": "Debug",
+                "type": "lldb",
+                "request": "launch",
+                "program": "zig-out/bin/${fileBasenameNoExtension}",
+                "cwd": "${workspaceFolder}",
+                "stopOnEntry": false,
+                "args": []
+            }
+        ]
+    }
+}
