@@ -20,9 +20,14 @@ pub fn build(b: *std.Build) void {
                 .target = target,
                 .optimize = optimize,
             });
-            b.installArtifact(exe);
+
+            const install_exe = b.addInstallArtifact(exe, .{});
+            b.getInstallStep().dependOn(&install_exe.step);
 
             const run_cmd = b.addRunArtifact(exe);
+
+            // run from the installation directory
+            run_cmd.step.dependOn(&install_exe.step);
 
             // pass args through
             if (b.args) |args| {
